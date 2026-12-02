@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiempo de Adviento: esperanza, paz, alegría y amor — Para Adriana</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            cream: '#F3EDE2',
+            champagne: '#C5A059',
+            champagneLight: '#E5D3B3',
+            champagneDark: '#9E7B36',
+            burgundy: '#7A2E3A',
+            burgundyDark: '#591F28',
+            charcoal: '#2C2627',
+            warmGray: '#6E6466'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #2C2627;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(197, 160, 89, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(122, 46, 58, 0.06) 0%, transparent 45%);
+      min-height: 100vh;
+    }
+
+    .gold-shimmer {
+      background: linear-gradient(135deg, #C5A059 0%, #DFC286 50%, #B08A42 100%);
+    }
+
+    .card-door {
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-door:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -8px rgba(122, 46, 58, 0.12), 0 4px 12px -2px rgba(197, 160, 89, 0.18);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(4deg); }
+    }
+
+    .star-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-animate {
+      animation: popIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes confettiDrop {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110px) rotate(360deg); opacity: 0; }
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      animation: confettiDrop 1.4s ease-out forwards;
+    }
+
+    @keyframes soundWave {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    .wave-bar {
+      width: 2.5px;
+      border-radius: 9999px;
+      background-color: currentColor;
+      height: 4px;
+    }
+
+    .playing-waves .wave-bar:nth-child(1) { animation: soundWave 0.7s ease-in-out infinite 0.0s; }
+    .playing-waves .wave-bar:nth-child(2) { animation: soundWave 0.7s ease-in-out infinite 0.2s; }
+    .playing-waves .wave-bar:nth-child(3) { animation: soundWave 0.7s ease-in-out infinite 0.4s; }
+    .playing-waves .wave-bar:nth-child(4) { animation: soundWave 0.7s ease-in-out infinite 0.15s; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF7F2; }
+    ::-webkit-scrollbar-thumb { background: #D8C7A8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C5A059; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-champagne/30 selection:text-burgundyDark">
+
+  <!-- Barra Superior de Control -->
+  <div class="w-full border-b border-champagne/20 bg-white/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 text-warmGray">
+        <span class="inline-block w-2 h-2 rounded-full bg-champagne animate-pulse"></span>
+        <span class="hidden sm:inline">Diciembre 2026 • Edición Especial</span>
+        <span class="sm:hidden">Dic 2026</span>
+      </div>
+
+      <!-- Control Global de Música Navideña con botón de encendido / apagado -->
+      <div class="flex items-center gap-2">
+        <button id="musicToggleBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream hover:bg-champagneLight/40 text-burgundy border border-champagne/40 transition font-medium shadow-sm">
+          <div id="musicWaveIcon" class="flex items-center gap-0.5 h-3.5 text-champagneDark">
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+          </div>
+          <span id="musicStatusLabel">Activar Música</span>
+          <span id="duckingBadge" class="hidden text-[10px] px-1.5 py-0.2 rounded bg-burgundy/10 text-burgundy">Vol. bajo</span>
+        </button>
+
+        <button id="musicOffBtn" type="button" title="Apagar música de fondo" class="hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-burgundy text-white hover:bg-burgundyDark transition font-medium shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path>
+          </svg>
+          <span>Apagar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor oculto para reproductor de YouTube -->
+  <div id="bgDriveIframeWrapper" class="fixed -left-[9999px] -top-[9999px] w-1 h-1 opacity-0 pointer-events-none" aria-hidden="true"></div>
+
+  <!-- Encabezado Principal Romántico / Minimalista -->
+  <header class="relative max-w-4xl mx-auto px-4 pt-10 pb-8 sm:pt-14 sm:pb-10 text-center overflow-hidden">
+    <div class="pointer-events-none select-none flex justify-center items-center gap-6 mb-4 text-champagne">
+      <svg class="w-4 h-4 star-float opacity-70" style="animation-delay: 0s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"></path></svg>
+      <div class="h-px w-16 bg-gradient-to-r from-transparent via-champagne/60 to-transparent"></div>
+      <svg class="w-6 h-6 star-float" style="animation-delay: 1.2s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"></path></svg>
+      <div class="h-px w-16 bg-gradient-to-r from-transparent via-champagne/60 to-transparent"></div>
+      <svg class="w-4 h-4 star-float opacity-70" style="animation-delay: 2.4s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"></path></svg>
+    </div>
+
+    <p class="uppercase tracking-[0.25em] text-xs font-semibold text-burgundy mb-3">
+      Para Adriana • Encuentra y abre cada sorpresa
+    </p>
+
+    <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal leading-tight tracking-tight mb-4">
+      Tiempo de Adviento:<br class="hidden sm:inline">
+      <span class="italic font-normal text-burgundy">esperanza, paz, alegría y amor</span>
+    </h1>
+
+    <p class="max-w-xl mx-auto text-sm sm:text-base text-warmGray leading-relaxed font-light">
+      Los veinticuatro días están mezclados como un juego de sorpresas. Busca la fecha de cada día para descubrir recuerdos en familia, palabras desde el corazón y detalles pensados para ti.
+    </p>
+
+    <!-- Indicador de progreso -->
+    <div class="mt-6 inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white border border-champagne/30 shadow-sm text-xs text-warmGray">
+      <span id="progressText">24 sorpresas organizadas</span>
+      <div class="w-24 h-1.5 bg-cream rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full gold-shimmer rounded-full transition-all duration-500" style="width: 100%;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notificación Toast -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-charcoal text-ivory px-4 py-3 rounded-2xl shadow-xl border border-champagne/40 flex items-center gap-2.5 text-sm">
+      <span class="text-champagne">✦</span>
+      <span id="toastMessage">Mensaje</span>
+    </div>
+  </div>
+
+  <!-- Contenedor Principal: Cuadrícula Desorganizada de 24 Días -->
+  <main class="max-w-6xl mx-auto px-4 pb-20">
+    <div id="calendarGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-5"></div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="border-t border-champagne/20 bg-white/50 py-8 px-4 text-center">
+    <p class="font-serif italic text-burgundy text-base mb-1">“Lo mejor de cada diciembre siempre será compartirlo contigo”</p>
+    <p class="text-xs text-warmGray">Hecho con amor para Adriana • Calendario de Adviento Digital</p>
+  </footer>
+
+  <!-- MODAL VISOR DE DÍA -->
+  <div id="dayModal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-6 bg-charcoal/60 backdrop-blur-sm overflow-y-auto">
+    <div class="relative w-full max-w-xl bg-ivory rounded-3xl shadow-2xl border border-champagne/40 overflow-hidden modal-animate my-auto">
+      <div id="modalOpenConfetti" class="pointer-events-none absolute inset-0 overflow-hidden z-10"></div>
+
+      <div class="relative px-6 pt-6 pb-4 bg-gradient-to-b from-white to-ivory border-b border-champagne/20 flex items-start justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span id="modalDayBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-burgundy/10 text-burgundy">Día 1</span>
+            <span id="modalWeekday" class="text-xs text-warmGray font-medium">Martes • Esperanza</span>
+          </div>
+          <h2 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">Título del día</h2>
+        </div>
+
+        <button id="closeDayModalBtn" type="button" class="p-2 rounded-full bg-cream hover:bg-champagne/20 text-charcoal transition" aria-label="Cerrar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+        <!-- Contenedor Multimedia (Google Drive embebido con respaldo directo) -->
+        <div id="modalMediaContainer" class="rounded-2xl overflow-hidden bg-white border border-champagne/25 shadow-sm"></div>
+
+        <!-- Mensaje Escrito -->
+        <div class="relative bg-white/80 rounded-2xl p-5 border border-champagne/20">
+          <span class="absolute -top-3 left-5 bg-ivory px-2 text-champagne text-lg font-serif">“</span>
+          <p id="modalMessage" class="text-charcoal/90 text-sm sm:text-base leading-relaxed font-normal whitespace-pre-line"></p>
+        </div>
+
+        <!-- Sección Especial: Código QR Interactivo & Vale / Cupón de Regalo (Viernes) -->
+        <div id="modalVoucherSection" class="hidden pt-1">
+          <div id="qrPromptCard" class="rounded-2xl bg-gradient-to-br from-white to-cream p-5 border border-champagne/40 text-center shadow-sm">
+            <p class="text-xs uppercase tracking-widest text-burgundy font-semibold mb-3">Sorpresa Interactiva</p>
+
+            <div id="qrClickableArea" class="inline-flex flex-col items-center cursor-pointer group">
+              <div class="p-3.5 bg-white rounded-2xl border-2 border-champagne/50 shadow-md group-hover:scale-105 group-hover:border-champagne transition duration-300">
+                <svg class="w-28 h-28 text-charcoal" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="8" y="8" width="26" height="26" rx="4" stroke="#7A2E3A" stroke-width="5"></rect>
+                  <rect x="15" y="15" width="12" height="12" rx="2" fill="#C5A059"></rect>
+                  <rect x="66" y="8" width="26" height="26" rx="4" stroke="#7A2E3A" stroke-width="5"></rect>
+                  <rect x="73" y="15" width="12" height="12" rx="2" fill="#C5A059"></rect>
+                  <rect x="8" y="66" width="26" height="26" rx="4" stroke="#7A2E3A" stroke-width="5"></rect>
+                  <rect x="15" y="73" width="12" height="12" rx="2" fill="#C5A059"></rect>
+                  <rect x="42" y="10" width="6" height="6" rx="1.5" fill="#2C2627"></rect>
+                  <rect x="52" y="18" width="6" height="6" rx="1.5" fill="#C5A059"></rect>
+                  <rect x="42" y="26" width="6" height="6" rx="1.5" fill="#2C2627"></rect>
+                  <rect x="10" y="42" width="6" height="6" rx="1.5" fill="#2C2627"></rect>
+                  <rect x="22" y="48" width="6" height="6" rx="1.5" fill="#C5A059"></rect>
+                  <rect x="12" y="54" width="6" height="6" rx="1.5" fill="#2C2627"></rect>
+                  <path d="M50 58C50 58 38 50.5 38 43.5C38 40.2 40.6 37.5 43.8 37.5C45.8 37.5 47.6 38.5 50 40.6C52.4 38.5 54.2 37.5 56.2 37.5C59.4 37.5 62 40.2 62 43.5C62 50.5 50 58 50 58Z" fill="#7A2E3A"></path>
+                  <rect x="68" y="42" width="6" height="6" rx="1.5" fill="#2C2627"></rect>
+                  <rect x="82" y="46" width="6" height="6" rx="1.5" fill="#C5A059"></rect>
+                  <rect x="72" y="54" width="6" height="6" rx="1.5" fill="#2C2627"></rect>
+                  <rect x="42" y="68" width="6" height="6" rx="1.5" fill="#C5A059"></rect>
+                  <rect x="54" y="66" width="6" height="6" rx="1.5" fill="#2C2627"></rect>
+                  <rect x="66" y="68" width="12" height="6" rx="1.5" fill="#2C2627"></rect>
+                  <rect x="84" y="70" width="6" height="12" rx="1.5" fill="#C5A059"></rect>
+                  <rect x="42" y="82" width="10" height="6" rx="1.5" fill="#2C2627"></rect>
+                  <rect x="60" y="82" width="6" height="8" rx="1.5" fill="#C5A059"></rect>
+                  <rect x="74" y="84" width="16" height="6" rx="1.5" fill="#2C2627"></rect>
+                </svg>
+              </div>
+              <p id="qrLegendText" class="mt-3 text-xs sm:text-sm font-semibold text-burgundy group-hover:underline">
+                Escanea o toca aquí para reclamar tu premio
+              </p>
+              <span class="mt-1.5 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-champagne/20 text-champagneDark text-[11px] font-medium">
+                Tocar código QR para abrir vale ✨
+              </span>
+            </div>
+          </div>
+
+          <div id="revealedVoucherCard" class="hidden relative overflow-hidden rounded-2xl gold-shimmer p-0.5 shadow-lg">
+            <div id="confettiContainer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+            <div class="bg-ivory rounded-[14px] p-5 text-center border border-white/60">
+              <span class="inline-block px-3 py-1 rounded-full bg-burgundy text-white text-[10px] font-bold uppercase tracking-widest mb-2">
+                Cupón Oficial Desbloqueado
+              </span>
+              <h3 id="voucherTitleText" class="font-serif text-xl sm:text-2xl font-bold text-charcoal mb-1.5">
+                VALE POR UNA SALIDA ESPECIAL EN FAMILIA
+              </h3>
+              <p id="voucherDescText" class="text-xs sm:text-sm text-warmGray max-w-md mx-auto mb-4">
+                Un café delicioso, una cena especial o un compartir juntos. ¡Tú eliges el lugar y yo invito!
+              </p>
+              <button id="claimVoucherBtn" type="button" class="px-5 py-2.5 rounded-full bg-burgundy hover:bg-burgundyDark text-white text-xs font-semibold tracking-wide transition shadow-md">
+                ¡Premio Reclamado! ♥
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-cream/60 border-t border-champagne/20 flex items-center justify-end text-xs">
+        <button id="closeDayModalFooterBtn" type="button" class="px-4 py-1.5 rounded-full bg-charcoal text-ivory hover:bg-burgundy transition font-medium">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script id="embeddedDataScript" type="application/json">{"days": [{"day": 1, "weekday": "Martes", "theme": "Esperanza", "icon": "star", "message": "Comenzamos este tiempo de Adviento mirando al cielo azul y recordando todo lo hermoso que hemos construido juntos. Que este diciembre renueve nuestra esperanza y nos regale mil motivos más para seguir sonriendo así.", "hasVoucher": false, "claimed": false, "driveId": "10gWgQ3sXDvJV7-zA0ath2Vsy7tKC_LDR", "driveViewUrl": "https://drive.google.com/file/d/10gWgQ3sXDvJV7-zA0ath2Vsy7tKC_LDR/view?usp=drivesdk", "mediaType": "image"}, {"day": 2, "weekday": "Miércoles", "theme": "Amor", "icon": "heart", "message": "Entre luces cálidas y atardeceres contigo, el tiempo siempre se detiene. Gracias por ser mi compañera, mi paz y el mejor regalo de cada uno de mis días.", "hasVoucher": false, "claimed": false, "driveId": "19WqDFoxd9tZa3XHUi_EkYFgDtvV5ZrJ9", "driveViewUrl": "https://drive.google.com/file/d/19WqDFoxd9tZa3XHUi_EkYFgDtvV5ZrJ9/view?usp=drivesdk", "mediaType": "video"}, {"day": 3, "weekday": "Jueves", "theme": "Gratitud", "icon": "sparkles", "message": "Revisando nuestros recuerdos encontré este video tan especial y no pude evitar sonreír. No hace falta que sea una fecha en el calendario para celebrar tu vida, tu sonrisa y todo lo hermoso que hemos construido en familia. ¡Gracias por ser mi reina cada día!", "hasVoucher": false, "claimed": false, "driveId": "1KIjICVq-qgnBRAU6TmVDbwe7vyNQcuiI", "driveViewUrl": "https://drive.google.com/file/d/1KIjICVq-qgnBRAU6TmVDbwe7vyNQcuiI/view?usp=drivesdk", "mediaType": "video"}, {"day": 4, "weekday": "Viernes", "theme": "Alegría • Regalo de Viernes", "icon": "gift", "message": "¡Pleno directo al corazón! Así como celebras cada triunfo con esa sonrisa que me encanta, hoy viernes te toca reclamar una sorpresa especial para disfrutar juntos.", "hasVoucher": true, "qrLegend": "Escanea o toca aquí para reclamar tu regalo de viernes", "voucherTitle": "VALE POR UNA SALIDA ESPECIAL EN FAMILIA", "voucherDesc": "Un café delicioso, una cena especial o un compartir juntos. ¡Tú eliges el lugar y yo invito!", "claimed": false, "driveId": "1a45L09dJfM5t5Bi8FwNe9KpFR6XCOaAD", "driveViewUrl": "https://drive.google.com/file/d/1a45L09dJfM5t5Bi8FwNe9KpFR6XCOaAD/view?usp=drivesdk", "mediaType": "video"}, {"day": 5, "weekday": "Sábado", "theme": "Paz", "icon": "sun", "message": "Como el sol abriéndose paso entre las nubes sobre las montañas, así iluminas tú nuestra familia. Que este sábado esté lleno de calma, descanso y mucha paz para ti.", "hasVoucher": false, "claimed": false, "driveId": "1-abhiaNmhAO0ILIb1xA3AocBZmsbaRDi", "driveViewUrl": "https://drive.google.com/file/d/1-abhiaNmhAO0ILIb1xA3AocBZmsbaRDi/view?usp=drivesdk", "mediaType": "video"}, {"day": 6, "weekday": "Domingo", "theme": "Familia", "icon": "home", "message": "Contigo y nuestra princesa sobre mis hombros siento que puedo con todo. Ustedes son mi fuerza, mi alegría y mi lugar favorito en el mundo. ¡Feliz domingo de Adviento!", "hasVoucher": false, "claimed": false, "driveId": "1SsBfBApXk5R-hvUV4DsS9prGzSlns8oC", "driveViewUrl": "https://drive.google.com/file/d/1SsBfBApXk5R-hvUV4DsS9prGzSlns8oC/view?usp=drivesdk", "mediaType": "image"}, {"day": 7, "weekday": "Lunes", "theme": "Esperanza", "icon": "star", "message": "Como el agua que cae con fuerza y limpia todo a su paso, así renueva nuestro amor cada etapa. A tu lado, cualquier paisaje se vuelve inolvidable.", "hasVoucher": false, "claimed": false, "driveId": "1Bft2vuefAxxq0H_onz4dsAIq_a-Opl0n", "driveViewUrl": "https://drive.google.com/file/d/1Bft2vuefAxxq0H_onz4dsAIq_a-Opl0n/view?usp=drivesdk", "mediaType": "image"}, {"day": 8, "weekday": "Martes", "theme": "Familia", "icon": "home", "message": "La verdadera magia de la Navidad vive en esta imagen: nuestras raíces, tu sonrisa y nuestra pequeña creciendo rodeada de tanto amor.", "hasVoucher": false, "claimed": false, "driveId": "10WAzkbbUxf55S5X3GcF5fhtr8eq5ojkw", "driveViewUrl": "https://drive.google.com/file/d/10WAzkbbUxf55S5X3GcF5fhtr8eq5ojkw/view?usp=drivesdk", "mediaType": "image"}, {"day": 9, "weekday": "Miércoles", "theme": "Paz", "icon": "sun", "message": "Caminando alto entre montañas, llevando nuestras raíces y nuestros sueños en el corazón. Que este Adviento nos abrace con nostalgia bonita y fe en lo que viene.", "hasVoucher": false, "claimed": false, "driveId": "1TWJIguvzcZIiAFAMhGDOh-SasHgeKjIX", "driveViewUrl": "https://drive.google.com/file/d/1TWJIguvzcZIiAFAMhGDOh-SasHgeKjIX/view?usp=drivesdk", "mediaType": "image"}, {"day": 10, "weekday": "Jueves", "theme": "Alegría", "icon": "sparkles", "message": "Sol, arena y tu sonrisa iluminando el verano. Recuerdos que guardo como un tesoro porque demuestran que hemos sabido disfrutar cada momento juntos.", "hasVoucher": false, "claimed": false, "driveId": "1bySRZzfNN8mtD1Mvy1gKq7R71xipOHkP", "driveViewUrl": "https://drive.google.com/file/d/1bySRZzfNN8mtD1Mvy1gKq7R71xipOHkP/view?usp=drivesdk", "mediaType": "image"}, {"day": 11, "weekday": "Viernes", "theme": "Alegría • Regalo de Viernes", "icon": "gift", "message": "¡A toda velocidad y sin miedo a reírnos! Me encanta esa chispa alegre que le pones a la vida; por ser viernes, aquí tienes un regalo dulce para celebrar nuestra complicidad.", "hasVoucher": true, "qrLegend": "Escanea o toca aquí para reclamar tu regalo de viernes", "voucherTitle": "VALE POR UNA TARDE DE AVENTURA Y DULCES EN FAMILIA", "voucherDesc": "Válido por unos helados, tu postre favorito o un paseo divertido juntos. ¡Tú decides el plan!", "claimed": false, "driveId": "10DR05sCqx6Az9fh7-oRenO4fwK5d4BTf", "driveViewUrl": "https://drive.google.com/file/d/10DR05sCqx6Az9fh7-oRenO4fwK5d4BTf/view?usp=drivesdk", "mediaType": "image"}, {"day": 12, "weekday": "Sábado", "theme": "Familia", "icon": "home", "message": "Ver crecer a nuestra hija y celebrar sus logros a tu lado es uno de los mayores regalos. Qué orgullo formar este equipo contigo.", "hasVoucher": false, "claimed": false, "driveId": "1wGK6L_REv8XP7ZDam7Gwx7qVmibc_OkU", "driveViewUrl": "https://drive.google.com/file/d/1wGK6L_REv8XP7ZDam7Gwx7qVmibc_OkU/view?usp=drivesdk", "mediaType": "image"}, {"day": 13, "weekday": "Domingo", "theme": "Gratitud", "icon": "sparkles", "message": "Desde un paseo en el parque hasta viajar, navegar o simplemente reírnos en casa: cada foto y cada video cuenta una historia que amo haber vivido contigo.", "hasVoucher": false, "claimed": false, "driveId": "18lVdO9jxRsbW3G_-F9ObCFCEG82Ofs9v", "driveViewUrl": "https://drive.google.com/file/d/18lVdO9jxRsbW3G_-F9ObCFCEG82Ofs9v/view?usp=drivesdk", "mediaType": "video"}, {"day": 14, "weekday": "Lunes", "theme": "Familia", "icon": "home", "message": "Ver cómo creció nuestra familia —desde sus primeros pasos hasta posar juntos junto al árbol— me llena el corazón de gratitud. ¡Feliz Navidad anticipada a nuestro hogar!", "hasVoucher": false, "claimed": false, "driveId": "1ldEPGzDa1x_9Kk4a63rZaK9K71Ap7vCF", "driveViewUrl": "https://drive.google.com/file/d/1ldEPGzDa1x_9Kk4a63rZaK9K71Ap7vCF/view?usp=drivesdk", "mediaType": "video"}, {"day": 15, "weekday": "Martes", "theme": "Amor", "icon": "heart", "message": "El tiempo pasa y los lazos que nos sostienen permanecen. Qué lindo mirar atrás y ver cuánto cariño hemos compartido rodeados de familia.", "hasVoucher": false, "claimed": false, "driveId": "1S0WSBmANVXCyIMSCtvmJlJqF-f2omjJb", "driveViewUrl": "https://drive.google.com/file/d/1S0WSBmANVXCyIMSCtvmJlJqF-f2omjJb/view?usp=drivesdk", "mediaType": "image"}, {"day": 16, "weekday": "Miércoles", "theme": "Paz", "icon": "sun", "message": "Aquí, apretaditos los tres, está mi mayor paz y mi mayor alegría. No importa lo que pase afuera, mientras estemos juntos todo tiene sentido.", "hasVoucher": false, "claimed": false, "driveId": "1W6ZhPjKsQV5VDkfntl13lhBxoL6MjWFW", "driveViewUrl": "https://drive.google.com/file/d/1W6ZhPjKsQV5VDkfntl13lhBxoL6MjWFW/view?usp=drivesdk", "mediaType": "image"}, {"day": 17, "weekday": "Jueves", "theme": "Gratitud", "icon": "sparkles", "message": "Agradezco cada mañana en que despierto sabiendo que comparto la vida contigo y con nuestra hija. Nuestra complicidad es mi mejor regalo de Adviento.", "hasVoucher": false, "claimed": false, "driveId": "1kzHMGDRGAXtE6QJxiyncIUbsm1TSICZf", "driveViewUrl": "https://drive.google.com/file/d/1kzHMGDRGAXtE6QJxiyncIUbsm1TSICZf/view?usp=drivesdk", "mediaType": "image"}, {"day": 18, "weekday": "Viernes", "theme": "Amor • Regalo de Viernes", "icon": "gift", "message": "A través de los años, las etapas y cada rincón que hemos recorrido, sigues siendo la mujer que enamora mi corazón todos los días. ¡Feliz viernes previo a Navidad!", "hasVoucher": true, "qrLegend": "Escanea o toca aquí para reclamar tu regalo de viernes", "voucherTitle": "VALE POR UNA CENA PRE-NAVIDEÑA EN FAMILIA", "voucherDesc": "Una noche especial de comida rica y celebración anticipada antes de Navidad. ¡Tú eliges dónde vamos!", "claimed": false, "driveId": "1QelN0pS4qrssOYybZDfVha4fOSVuoeI2", "driveViewUrl": "https://drive.google.com/file/d/1QelN0pS4qrssOYybZDfVha4fOSVuoeI2/view?usp=drivesdk", "mediaType": "video"}, {"day": 19, "weekday": "Sábado", "theme": "Alegría", "icon": "sparkles", "message": "La brisa del mar y el calor de tus abrazos hacen que cualquier viaje sea inolvidable. Que este sábado esté lleno de risas y paseos bonitos.", "hasVoucher": false, "claimed": false, "driveId": "1GrUBp63tT44nG8GUEorYMlUnfKugpDsq", "driveViewUrl": "https://drive.google.com/file/d/1GrUBp63tT44nG8GUEorYMlUnfKugpDsq/view?usp=drivesdk", "mediaType": "image"}, {"day": 20, "weekday": "Domingo", "theme": "Esperanza", "icon": "star", "message": "Faltan pocos días para Navidad y renuevo mi promesa de seguir construyendo sueños, paz y alegría a tu lado y al de nuestra hija.", "hasVoucher": false, "claimed": false, "driveId": "1eM5tbD9PYvw__Q4X66cx-csm7RKMHq0T", "driveViewUrl": "https://drive.google.com/file/d/1eM5tbD9PYvw__Q4X66cx-csm7RKMHq0T/view?usp=drivesdk", "mediaType": "image"}, {"day": 21, "weekday": "Lunes", "theme": "Familia", "icon": "home", "message": "Llevarlas en mi espalda o caminar de su mano me recuerda que el verdadero tesoro de mi vida es verlas sonreír juntas.", "hasVoucher": false, "claimed": false, "driveId": "1JK3DjmalNACWHbDgztY1kW1_X1WHvful", "driveViewUrl": "https://drive.google.com/file/d/1JK3DjmalNACWHbDgztY1kW1_X1WHvful/view?usp=drivesdk", "mediaType": "image"}, {"day": 22, "weekday": "Martes", "theme": "Alegría", "icon": "gift", "message": "¡A girar y celebrar la vida! Qué hermosa es la alegría de ver a nuestra hija reír mientras compartimos momentos tan simples y felices.", "hasVoucher": false, "claimed": false, "driveId": "1Gvp7faPtXVXltoUAAjwehIc4ElhoUVWJ", "driveViewUrl": "https://drive.google.com/file/d/1Gvp7faPtXVXltoUAAjwehIc4ElhoUVWJ/view?usp=drivesdk", "mediaType": "video"}, {"day": 23, "weekday": "Miércoles", "theme": "Paz", "icon": "sun", "message": "Entre la arena, las olas y los primeros pasos de nuestra hija, guardo la calma y la dulzura de haber visto florecer nuestra familia.", "hasVoucher": false, "claimed": false, "driveId": "1497_JrAvmIWTQzopXXfGRC0vNjghqI2v", "driveViewUrl": "https://drive.google.com/file/d/1497_JrAvmIWTQzopXXfGRC0vNjghqI2v/view?usp=drivesdk", "mediaType": "video"}, {"day": 24, "weekday": "Jueves", "theme": "Navidad: Esperanza, Paz, Alegría y Amor", "icon": "gift", "message": "¡Feliz Navidad, amor de mi vida!\n\nLlegamos al final de este recorrido y solo quiero decirte cuánto te amo y lo agradecido que estoy por cada instante compartido contigo y con nuestra hija. Espero de todo corazón que hayas disfrutado este calendario de adviento en su totalidad, día tras día, tanto como yo disfruté prepararlo pensando en tu sonrisa.\n\nGracias por ser nuestra esperanza en los días largos, nuestra paz en medio del ruido, nuestra alegría en cada aventura y el amor más grande de nuestro hogar. ¡Feliz Nochebuena y Feliz Navidad para los tres, hoy y siempre!", "hasVoucher": false, "claimed": false, "driveId": "1uJPCddIebw5yNUHdaIFskdShJcW-odKT", "driveViewUrl": "https://drive.google.com/file/d/1uJPCddIebw5yNUHdaIFskdShJcW-odKT/view?usp=drivesdk", "mediaType": "video"}], "youtubeAudioUrl": "https://youtu.be/nIhs1T7OcZg", "youtubeVideoId": "nIhs1T7OcZg"}</script>
+  <script>
+    const SHUFFLED_ORDER = [
+      14, 3, 21, 8, 1, 19,
+      11, 5, 24, 9, 16, 2,
+      22, 7, 13, 18, 4, 20,
+      10, 23, 6, 15, 12, 17
+    ];
+
+    class YouTubeBackgroundMusic {
+      constructor(videoId, watchUrl) {
+        this.videoId = videoId;
+        this.watchUrl = watchUrl;
+        this.player = null;
+        this.apiReady = false;
+        this.pendingPlay = false;
+        this.isPlaying = false;
+        this.userTurnedOff = false;
+        this.isDucked = false;
+        this.normalVolume = 70;
+        this.duckedVolume = 15;
+        this.initYouTubePlayer();
+      }
+
+      initYouTubePlayer() {
+        const container = document.getElementById("bgDriveIframeWrapper");
+        container.innerHTML = `<div id="ytBgPlayerContainer"></div>`;
+
+        window.onYouTubeIframeAPIReady = () => {
+          this.apiReady = true;
+          this.player = new YT.Player("ytBgPlayerContainer", {
+            height: "10",
+            width: "10",
+            videoId: this.videoId,
+            playerVars: {
+              autoplay: 0,
+              loop: 1,
+              playlist: this.videoId,
+              controls: 0,
+              rel: 0,
+              playsinline: 1
+            },
+            events: {
+              onReady: () => {
+                if (this.player && typeof this.player.setVolume === "function") {
+                  this.player.setVolume(this.isDucked ? this.duckedVolume : this.normalVolume);
+                }
+                if (this.pendingPlay && !this.userTurnedOff) {
+                  this.pendingPlay = false;
+                  this.player.playVideo();
+                }
+              },
+              onStateChange: (event) => {
+                if (event.data === YT.PlayerState.PLAYING) {
+                  this.isPlaying = true;
+                  this.updateUI();
+                } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+                  if (!this.userTurnedOff && event.data === YT.PlayerState.ENDED) {
+                    this.player.playVideo();
+                  } else {
+                    this.isPlaying = false;
+                    this.updateUI();
+                  }
+                }
+              }
+            }
+          });
+        };
+
+        if (window.YT && window.YT.Player) {
+          window.onYouTubeIframeAPIReady();
+        } else if (!document.getElementById("ytIframeApiScript")) {
+          const tag = document.createElement("script");
+          tag.id = "ytIframeApiScript";
+          tag.src = "https://www.youtube.com/iframe_api";
+          document.head.appendChild(tag);
+        }
+      }
+
+      play() {
+        this.userTurnedOff = false;
+        this.isPlaying = true;
+        this.updateUI();
+
+        if (this.player && typeof this.player.playVideo === "function") {
+          this.player.setVolume(this.isDucked ? this.duckedVolume : this.normalVolume);
+          this.player.playVideo();
+        } else {
+          this.pendingPlay = true;
+        }
+      }
+
+      stop() {
+        this.isPlaying = false;
+        this.userTurnedOff = true;
+        this.pendingPlay = false;
+        if (this.player && typeof this.player.pauseVideo === "function") {
+          this.player.pauseVideo();
+          if (typeof this.player.seekTo === "function") {
+            this.player.seekTo(0, true);
+          }
+        }
+        this.updateUI();
+      }
+
+      toggle() {
+        if (this.isPlaying) this.stop();
+        else this.play();
+      }
+
+      setDucking(duck) {
+        this.isDucked = duck;
+        const badge = document.getElementById("duckingBadge");
+        if (duck && this.isPlaying) badge.classList.remove("hidden");
+        else badge.classList.add("hidden");
+
+        if (this.player && typeof this.player.setVolume === "function") {
+          this.player.setVolume(duck ? this.duckedVolume : this.normalVolume);
+        }
+      }
+
+      updateUI() {
+        const label = document.getElementById("musicStatusLabel");
+        const wave = document.getElementById("musicWaveIcon");
+        const offBtn = document.getElementById("musicOffBtn");
+        const badge = document.getElementById("duckingBadge");
+
+        if (this.isPlaying) {
+          label.textContent = "Música Navideña • Sonando";
+          wave.classList.add("playing-waves");
+          offBtn.classList.remove("hidden");
+        } else {
+          label.textContent = "Encender Música";
+          wave.classList.remove("playing-waves");
+          offBtn.classList.add("hidden");
+          badge.classList.add("hidden");
+        }
+      }
+    }
+
+    let calendarData = [];
+    let bgMusic = null;
+    let currentOpenDay = null;
+    const CLAIMED_STORAGE_KEY = "adviento_adriana_claimed_v1";
+
+    function getClaimedMap() {
+      try {
+        return JSON.parse(localStorage.getItem(CLAIMED_STORAGE_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function setDayClaimed(dayNum) {
+      try {
+        const map = getClaimedMap();
+        map[dayNum] = true;
+        localStorage.setItem(CLAIMED_STORAGE_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function loadAppData() {
+      try {
+        const raw = document.getElementById("embeddedDataScript")?.textContent;
+        const parsed = JSON.parse(raw);
+        const claimedMap = getClaimedMap();
+        calendarData = (parsed.days || []).map((d) => ({
+          ...d,
+          claimed: Boolean(d.claimed || claimedMap[d.day])
+        }));
+        bgMusic = new YouTubeBackgroundMusic(parsed.youtubeVideoId, parsed.youtubeAudioUrl);
+      } catch (e) {
+        calendarData = [];
+      }
+    }
+
+    function getThemeIcon(type, className = "w-5 h-5") {
+      const icons = {
+        star: `<svg class="${className}" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>`,
+        heart: `<svg class="${className}" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>`,
+        sparkles: `<svg class="${className}" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>`,
+        gift: `<svg class="${className}" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>`,
+        sun: `<svg class="${className}" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>`,
+        home: `<svg class="${className}" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>`
+      };
+      return icons[type] || icons.star;
+    }
+
+    function isDayUnlocked(dayNumber) {
+      const now = new Date();
+      if (now.getMonth() === 11) {
+        return dayNumber <= now.getDate();
+      }
+      return dayNumber === 1;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("calendarGrid");
+      grid.innerHTML = "";
+
+      let unlockedCount = 0;
+
+      SHUFFLED_ORDER.forEach((dayNum) => {
+        const item = calendarData.find((d) => d.day === dayNum);
+        if (!item) return;
+
+        const unlocked = isDayUnlocked(item.day);
+        if (unlocked) unlockedCount++;
+
+        const isSpecialDay = item.day === 24 || item.hasVoucher;
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `card-door relative text-left rounded-3xl p-4 sm:p-5 flex flex-col justify-between min-h-[145px] sm:min-h-[168px] border transition focus:outline-none ${
+          unlocked
+            ? isSpecialDay
+              ? "bg-gradient-to-br from-white via-cream to-champagneLight/30 border-champagne/60"
+              : "bg-white border-champagne/30 hover:border-champagne"
+            : "bg-cream/60 border-stone-200/80 opacity-75 cursor-not-allowed"
+        }`;
+
+        let badgesHtml = "";
+        if (item.hasVoucher) {
+          badgesHtml += `<span title="Incluye sorpresa QR" class="text-[10px] font-bold text-burgundy">QR</span>`;
+        }
+
+        card.innerHTML = `
+          <div class="w-full flex items-start justify-between">
+            <span class="font-serif text-3xl sm:text-4xl font-semibold ${unlocked ? (isSpecialDay ? "text-burgundy" : "text-charcoal") : "text-warmGray/60"}">
+              ${item.day}
+            </span>
+            <div class="flex items-center gap-1.5">
+              ${badgesHtml}
+              <span class="p-1.5 rounded-full ${unlocked ? "bg-ivory text-champagneDark" : "bg-stone-200/60 text-stone-400"}">
+                ${unlocked ? getThemeIcon(item.icon, "w-4 h-4") : `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>`}
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <p class="text-[11px] uppercase tracking-wider text-warmGray font-medium">${item.weekday}</p>
+            <p class="font-serif text-base sm:text-lg font-medium text-charcoal line-clamp-1">${item.theme}</p>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="text-[11px] font-medium ${unlocked ? "text-burgundy" : "text-warmGray"}">
+                ${unlocked ? "Abrir sorpresa →" : `Disponible el ${item.day} dic`}
+              </span>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener("click", () => {
+          if (bgMusic && !bgMusic.isPlaying && !bgMusic.userTurnedOff) {
+            bgMusic.play();
+          }
+          if (!unlocked) {
+            showToast(`Este detalle se desbloquea el ${item.day} de diciembre ♥`);
+            return;
+          }
+          openDayModal(item.day);
+        });
+
+        grid.appendChild(card);
+      });
+
+      document.getElementById("progressText").textContent = `${unlockedCount} de 24 días disponibles`;
+    }
+
+    function openDayModal(dayNumber) {
+      const item = calendarData.find((d) => d.day === dayNumber);
+      if (!item) return;
+      currentOpenDay = dayNumber;
+
+      document.getElementById("modalDayBadge").textContent = `Día ${item.day}`;
+      document.getElementById("modalWeekday").textContent = `${item.weekday} • ${item.theme}`;
+      document.getElementById("modalTitle").textContent = item.theme;
+      document.getElementById("modalMessage").textContent = item.message;
+
+      const mediaContainer = document.getElementById("modalMediaContainer");
+      mediaContainer.innerHTML = "";
+
+      if (item.mediaType === "image") {
+        if (bgMusic) bgMusic.setDucking(false);
+
+        const imgWrapper = document.createElement("div");
+        imgWrapper.className = "relative bg-charcoal/5 flex flex-col items-center justify-center";
+
+        const imgEl = document.createElement("img");
+        imgEl.src = `https://drive.google.com/thumbnail?id=${item.driveId}&sz=w1200`;
+        imgEl.alt = `Recuerdo Día ${item.day}`;
+        imgEl.className = "w-full max-h-[420px] object-contain mx-auto";
+        imgEl.onerror = () => {
+          imgWrapper.innerHTML = `<iframe src="https://drive.google.com/file/d/${item.driveId}/preview" class="w-full h-[360px] border-0" allow="autoplay; fullscreen"></iframe>`;
+        };
+
+        imgWrapper.appendChild(imgEl);
+        mediaContainer.appendChild(imgWrapper);
+      } else {
+        if (bgMusic) bgMusic.setDucking(true);
+
+        const videoWrapper = document.createElement("div");
+        videoWrapper.className = "relative bg-black";
+        videoWrapper.innerHTML = `
+          <iframe
+            src="https://drive.google.com/file/d/${item.driveId}/preview"
+            class="w-full h-[320px] sm:h-[380px] border-0"
+            allow="autoplay; fullscreen; encrypted-media"
+            allowfullscreen>
+          </iframe>
+        `;
+        mediaContainer.appendChild(videoWrapper);
+      }
+
+      const fallbackBar = document.createElement("div");
+      fallbackBar.className = "px-4 py-2 bg-ivory/80 border-t border-champagne/15 flex items-center justify-between text-[11px] text-warmGray";
+      fallbackBar.innerHTML = `
+        <span>Recuerdo del día ${item.day}</span>
+        <a href="${item.driveViewUrl}" target="_blank" rel="noopener noreferrer" class="text-burgundy hover:underline font-medium">
+          Abrir en pantalla completa ↗
+        </a>
+      `;
+      mediaContainer.appendChild(fallbackBar);
+
+      const voucherSection = document.getElementById("modalVoucherSection");
+      const qrPromptCard = document.getElementById("qrPromptCard");
+      const revealedCard = document.getElementById("revealedVoucherCard");
+
+      if (item.hasVoucher) {
+        voucherSection.classList.remove("hidden");
+        document.getElementById("qrLegendText").textContent = item.qrLegend || "Escanea o toca aquí para reclamar tu premio";
+        document.getElementById("voucherTitleText").textContent = item.voucherTitle || "VALE ESPECIAL";
+        document.getElementById("voucherDescText").textContent = item.voucherDesc || "";
+
+        if (item.claimed) {
+          qrPromptCard.classList.add("hidden");
+          revealedCard.classList.remove("hidden");
+          document.getElementById("claimVoucherBtn").textContent = "✓ Premio Reclamado con Amor";
+        } else {
+          qrPromptCard.classList.remove("hidden");
+          revealedCard.classList.add("hidden");
+          document.getElementById("claimVoucherBtn").textContent = "¡Premio Reclamado! ♥";
+        }
+      } else {
+        voucherSection.classList.add("hidden");
+      }
+
+      const modal = document.getElementById("dayModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      triggerModalConfetti();
+    }
+
+    function triggerModalConfetti() {
+      const container = document.getElementById("modalOpenConfetti");
+      if (!container) return;
+      container.innerHTML = "";
+      const colors = ["#C5A059", "#7A2E3A", "#E5D3B3", "#D97706"];
+      for (let i = 0; i < 18; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "%";
+        piece.style.top = "0px";
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDelay = (Math.random() * 0.35) + "s";
+        container.appendChild(piece);
+      }
+    }
+
+    function closeDayModal() {
+      const modal = document.getElementById("dayModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.getElementById("modalMediaContainer").innerHTML = "";
+      if (bgMusic) bgMusic.setDucking(false);
+    }
+
+    document.getElementById("qrClickableArea").addEventListener("click", () => {
+      document.getElementById("qrPromptCard").classList.add("hidden");
+      document.getElementById("revealedVoucherCard").classList.remove("hidden");
+      triggerConfetti();
+    });
+
+    document.getElementById("claimVoucherBtn").addEventListener("click", () => {
+      if (!currentOpenDay) return;
+      const item = calendarData.find((d) => d.day === currentOpenDay);
+      if (item) {
+        item.claimed = true;
+        setDayClaimed(item.day);
+        document.getElementById("claimVoucherBtn").textContent = "✓ Premio Reclamado con Amor";
+        triggerConfetti();
+        showToast("¡Vale reclamado! Prepárense para disfrutar en familia ♥");
+      }
+    });
+
+    function triggerConfetti() {
+      const container = document.getElementById("confettiContainer");
+      container.innerHTML = "";
+      const colors = ["#C5A059", "#7A2E3A", "#E5D3B3", "#D97706"];
+      for (let i = 0; i < 24; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "%";
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDelay = (Math.random() * 0.4) + "s";
+        container.appendChild(piece);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastNotification");
+      document.getElementById("toastMessage").textContent = msg;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 3200);
+    }
+
+    document.getElementById("musicToggleBtn").addEventListener("click", () => {
+      if (bgMusic) bgMusic.toggle();
+    });
+
+    document.getElementById("musicOffBtn").addEventListener("click", () => {
+      if (bgMusic) {
+        bgMusic.stop();
+        showToast("Música de fondo apagada");
+      }
+    });
+
+    document.getElementById("closeDayModalBtn").addEventListener("click", closeDayModal);
+    document.getElementById("closeDayModalFooterBtn").addEventListener("click", closeDayModal);
+    document.getElementById("dayModal").addEventListener("click", (e) => {
+      if (e.target.id === "dayModal") closeDayModal();
+    });
+
+    const autoStartMusicOnce = () => {
+      if (bgMusic && !bgMusic.isPlaying && !bgMusic.userTurnedOff) {
+        bgMusic.play();
+      }
+      document.removeEventListener("pointerdown", autoStartMusicOnce);
+    };
+    document.addEventListener("pointerdown", autoStartMusicOnce);
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadAppData();
+      renderGrid();
+    });
+  </script>
+</body>
+</html>
